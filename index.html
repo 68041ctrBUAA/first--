@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="一个使用原生 HTML、CSS 和 JavaScript 编写的待办清单。" />
+  <title>待办清单 · First Step</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <p class="eyebrow">
+        <span class="eyebrow__dot" aria-hidden="true"></span>
+        First Step
+      </p>
+      <h1>今天，也要<br /><em>一件件完成。</em></h1>
+      <p class="hero__text">
+        记录想做的事，勾掉已完成的事。所有数据只保存在你的浏览器里。
+      </p>
+    </header>
+
+    <section class="panel" aria-labelledby="list-title">
+      <h2 class="visually-hidden" id="list-title">我的待办</h2>
+
+      <form class="composer" id="todo-form">
+        <label class="visually-hidden" for="todo-input">待办内容</label>
+        <input
+          id="todo-input"
+          name="todo"
+          type="text"
+          placeholder="今天要做什么？"
+          maxlength="120"
+          autocomplete="off"
+          enterkeyhint="done"
+        />
+        <button class="add-button" type="submit">
+          <span aria-hidden="true">+</span>
+          添加
+        </button>
+      </form>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="筛选待办">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">
+            全部
+          </button>
+          <button class="filter" type="button" data-filter="active" aria-pressed="false">
+            未完成
+          </button>
+          <button class="filter" type="button" data-filter="completed" aria-pressed="false">
+            已完成
+          </button>
+        </div>
+        <p class="remaining" id="remaining" aria-live="polite">剩余 0 项</p>
+      </div>
+
+      <ul class="todo-list" id="todo-list" aria-label="待办列表"></ul>
+
+      <div class="empty-state" id="empty-state">
+        <div class="empty-state__icon" aria-hidden="true">✓</div>
+        <p class="empty-state__title" id="empty-title">还没有待办</p>
+        <p class="empty-state__text" id="empty-text">在上方写下第一件要做的事吧。</p>
+      </div>
+
+      <footer class="panel-footer">
+        <span id="total-count">共 0 项</span>
+        <span>点击勾选框标记完成</span>
+      </footer>
+    </section>
+
+    <p class="footnote">原生 HTML · CSS · JavaScript</p>
+  </main>
+
+  <noscript>
+    <p class="noscript">这个待办清单需要启用 JavaScript 才能使用。</p>
+  </noscript>
+</body>
+</html>
